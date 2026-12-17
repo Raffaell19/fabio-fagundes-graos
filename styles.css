@@ -97,10 +97,18 @@ a {
 }
 
 .header-logo {
-  height: 108px;
+  height: 92px;
   width: auto;
-  margin-block: -12px;
+  margin-block: -10px;
   object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.main-header.is-scrolled .header-logo {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .main-nav {
@@ -216,10 +224,10 @@ a {
 /* HERO EDITORIAL FULL-BLEED (11.JPG) */
 .hero-editorial {
   position: relative;
-  min-height: 670px;
+  min-height: 690px;
   display: flex;
   align-items: center;
-  padding: 124px 0 64px;
+  padding: 46px 0 64px;
   background-color: var(--bg-cream);
   overflow: hidden;
 }
@@ -259,7 +267,14 @@ a {
 }
 
 .hero-copy {
-  padding-block: 18px;
+  padding-block: 8px;
+}
+
+.hero-brand-logo {
+  height: 350px;
+  width: auto;
+  object-fit: contain;
+  margin: -115px 0 -34px -54px;
 }
 
 .hero-stage {
@@ -997,7 +1012,7 @@ a {
 
   .hero-editorial {
     min-height: auto;
-    padding: 106px 0 46px;
+    padding: 58px 0 46px;
   }
 
   .hero-bg-photo {
@@ -1018,6 +1033,10 @@ a {
     justify-content: flex-start;
   }
 
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -1028,10 +1047,10 @@ a {
 
   .main-nav {
     position: fixed;
-    top: 77px;
+    top: 86px;
     left: 0;
     right: 0;
-    max-height: calc(100svh - 77px);
+    max-height: calc(100svh - 86px);
     overflow-y: auto;
     background-color: #ffffff;
     border-bottom: 1px solid var(--border-warm);
@@ -1067,11 +1086,22 @@ a {
     max-height: calc(100svh - 73px);
   }
 
+  .hero-editorial {
+    padding: 48px 0 42px;
+  }
+
   .four-cards-grid,
   .dark-metrics-pill,
   .overlay-grains-grid,
+  .videos-grid,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .video-card {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .overlay-grain-wide {
@@ -1089,6 +1119,12 @@ a {
     padding-bottom: 0;
   }
 
+  .hero-brand-logo {
+    height: 210px;
+    max-width: calc(100% + 24px);
+    margin: -48px 0 -24px -24px;
+  }
+
   .hero-btn-group {
     flex-direction: column;
   }
@@ -1098,8 +1134,20 @@ a {
   }
 
   .glass-telemetry {
-    flex-direction: column;
-    align-items: flex-start;
+    max-width: 100%;
+  }
+
+  .glass-ring {
+    width: 68px;
+    height: 68px;
+  }
+
+  .mini-pill {
+    flex: 1 1 100%;
+  }
+
+  .contact-box span {
+    word-break: break-word;
   }
 
   .section {
@@ -1112,5 +1160,17 @@ a {
 
   .footer-bottom {
     padding-bottom: 84px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-brand-logo {
+    height: 180px;
+    margin: -40px 0 -20px -18px;
+  }
+
+  .glass-telemetry {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
