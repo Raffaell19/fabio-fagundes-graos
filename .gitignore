@@ -1,0 +1,12 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+
+# Vercel & Node
+.vercel
+node_modules/
+.env
+.env.*
