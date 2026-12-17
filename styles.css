@@ -897,11 +897,11 @@ a {
 }
 
 .footer-logo {
-  height: 60px;
+  height: 170px;
   width: auto;
-  background-color: #ffffff;
-  padding: 8px 14px;
-  border-radius: 10px;
+  object-fit: contain;
+  margin: -44px 0 -30px -24px;
+  filter: brightness(0) invert(1);
 }
 
 .footer-desc {
